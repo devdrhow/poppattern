@@ -1,0 +1,868 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0F172A">
+  <meta name="description" content="poppattern is a data-storytelling project from The Upper Mint, LLC, about where Black Americans are thriving and where barriers remain. Compare 88 cities and know what your paycheck really buys.">
+  <title>poppattern — People. Data. A Bigger Picture.</title>
+  <link rel="icon" href="%BASE_URL%logo.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0F172A;
+      --cobalt: #3B82F6;
+      --cobalt-ink: #1D4ED8;
+      --amber: #F59E0B;
+      --coral: #F43F5E;
+      --violet: #8B5CF6;
+      --gray: #E5E7EB;
+      --paper: #F8FAFC;
+      --card: #FFFFFF;
+      --ink: #0F172A;
+      --ink-soft: #1E293B;
+      --muted: #475569;
+      --line: #E5E7EB;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.08);
+      --shadow-lg: 0 24px 60px rgba(15, 23, 42, 0.16);
+      --max: 72rem;
+      --sans: "Inter", "Segoe UI", sans-serif;
+      --radius: 1.15rem;
+      --header-h: 4.5rem;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--card);
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 1.0625rem;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+      overflow-x: hidden;
+    }
+    img, svg { max-width: 100%; display: block; }
+    button, input { font: inherit; color: inherit; }
+    h1, h2, h3 { margin: 0; font-family: var(--sans); color: var(--navy); }
+    p { margin: 0; }
+    a { color: var(--cobalt-ink); }
+    a:hover { color: var(--navy); }
+    :focus-visible {
+      outline: 3px solid var(--cobalt);
+      outline-offset: 2px;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      * { transition: none !important; animation: none !important; }
+    }
+
+    .skip {
+      position: absolute;
+      left: 0.75rem;
+      top: -4.5rem;
+      background: var(--card);
+      color: var(--ink);
+      padding: 0.6rem 0.9rem;
+      z-index: 80;
+      border-radius: 8px;
+      font-weight: 700;
+    }
+    .skip:focus { top: 0.75rem; }
+
+    .wrap {
+      width: min(100%, var(--max));
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+    section { scroll-margin-top: calc(var(--header-h) + 0.75rem); }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--line);
+    }
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      min-height: var(--header-h);
+    }
+    .lockup {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--navy);
+    }
+    .lockup:hover { color: var(--cobalt-ink); }
+    .lockup .logo-mark { width: 2.15rem; height: auto; flex: 0 0 auto; }
+    .lockup .wordmark {
+      font-weight: 800;
+      font-size: 1.2rem;
+      letter-spacing: -0.05em;
+      line-height: 1;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 1.6rem;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--ink-soft);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+    }
+    .nav-links a:hover { color: var(--cobalt-ink); }
+    .nav-cta { margin-left: 0.35rem; }
+    #mobile-join { display: none; }
+
+    /* Buttons and forms */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 3rem;
+      padding: 0.65rem 1.25rem;
+      border-radius: 999px;
+      font-weight: 700;
+      text-decoration: none;
+      border: 1.5px solid transparent;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .btn-primary {
+      background: var(--cobalt-ink);
+      color: #fff;
+    }
+    .btn-primary:hover { background: var(--navy); color: #fff; }
+    .btn-secondary {
+      background: #fff;
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+    .btn-secondary:hover { background: var(--paper); color: var(--navy); }
+    .btn-ghost {
+      background: transparent;
+      color: #fff;
+      border-color: rgba(255, 255, 255, 0.7);
+    }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.1); color: #fff; }
+    .btn-header { min-height: 2.6rem; padding: 0.45rem 1.05rem; font-size: 0.95rem; }
+
+    .signup {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: flex-end;
+      margin-top: 1.75rem;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      min-width: 0;
+    }
+    .field-name { flex: 0 1 10.5rem; }
+    .field-email { flex: 1 1 16rem; }
+    .field label {
+      font-weight: 600;
+      font-size: 0.88rem;
+      color: var(--ink-soft);
+    }
+    .field input {
+      width: 100%;
+      min-height: 3rem;
+      border: 1.5px solid #CBD5E1;
+      background: #fff;
+      border-radius: 999px;
+      padding: 0.65rem 1.05rem;
+    }
+    .field input:focus {
+      border-color: var(--cobalt-ink);
+      outline: none;
+      box-shadow: 0 0 0 3px rgba(29, 78, 216, 0.2);
+    }
+    .form-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.7rem;
+      align-items: center;
+    }
+    .form-note, .fine {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+    .form-note { margin-top: 0.85rem; max-width: 34rem; }
+    .form-status {
+      margin-top: 0.9rem;
+      font-weight: 600;
+      color: var(--navy);
+      min-height: 1.4em;
+    }
+    .form-status[data-tone="ok"] {
+      background: #EFF6FF;
+      color: var(--navy);
+      border-radius: 0.75rem;
+      padding: 0.7rem 0.9rem;
+      display: inline-block;
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      overflow: hidden;
+      background: var(--paper);
+      padding: 4.25rem 0 5rem;
+    }
+    .hero-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 1.28fr) minmax(17rem, 0.72fr);
+      gap: 3rem;
+      align-items: center;
+    }
+    .nowrap { white-space: nowrap; }
+    .hero h1 {
+      font-size: clamp(2.85rem, 5.6vw, 4.65rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+    }
+    .lede {
+      margin-top: 1.5rem;
+      font-size: 1.28rem;
+      line-height: 1.5;
+      color: var(--ink-soft);
+      max-width: 34rem;
+      font-weight: 500;
+    }
+    .support {
+      margin-top: 0.85rem;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 34rem;
+    }
+    .hero-visual { position: relative; display: flex; justify-content: center; }
+    .bubbles { position: absolute; inset: -12% -8% -8% -18%; pointer-events: none; z-index: 0; }
+    .bubbles span {
+      position: absolute;
+      border-radius: 50%;
+    }
+    .bubbles .b1 { width: 13.5rem; height: 13.5rem; background: var(--cobalt); top: 4%; right: 6%; }
+    .bubbles .b2 { width: 8.5rem; height: 8.5rem; background: var(--violet); top: 18%; right: 38%; }
+    .bubbles .b3 { width: 6.25rem; height: 6.25rem; background: var(--amber); top: -2%; right: 42%; }
+    .bubbles .b4 { width: 4.5rem; height: 4.5rem; background: var(--coral); bottom: 14%; right: 8%; }
+    .bubbles .b5 { width: 3rem; height: 3rem; background: var(--cobalt); bottom: 22%; left: 8%; opacity: 0.85; }
+    .hero-visual .device { position: relative; z-index: 1; width: min(100%, 18.5rem); }
+
+    /* Shared section chrome */
+    .kicker {
+      margin: 0 0 0.7rem;
+      color: var(--cobalt-ink);
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .section-title {
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.12;
+      max-width: 22ch;
+    }
+    .section-lead {
+      margin-top: 0.85rem;
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 38rem;
+    }
+    .section-head { margin-bottom: 2.4rem; }
+
+    /* Features */
+    .features { padding: 5.5rem 0 5.75rem; background: #fff; }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.15rem;
+    }
+    .feature {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.45rem 1.35rem 1.55rem;
+      transition: box-shadow 0.2s ease, transform 0.2s ease;
+    }
+    .feature:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .dots { display: flex; gap: 0.32rem; margin-bottom: 1.05rem; }
+    .dots i {
+      width: 0.7rem;
+      height: 0.7rem;
+      border-radius: 50%;
+      display: block;
+    }
+    .feature h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.45rem;
+    }
+    .feature p { color: var(--muted); font-size: 0.98rem; line-height: 1.5; }
+
+    /* Example */
+    .example {
+      background: var(--navy);
+      color: #fff;
+      padding: 5.5rem 0 5.75rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .example .kicker { color: var(--amber); }
+    .example h2 { color: #fff; max-width: 16ch; }
+    .example-grid {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .example-story { font-size: 1.15rem; color: #E2E8F0; max-width: 34rem; }
+    .example-story p + p { margin-top: 0.85rem; }
+    .buying {
+      font-size: clamp(3.4rem, 7vw, 5.4rem);
+      font-weight: 800;
+      letter-spacing: -0.05em;
+      line-height: 0.95;
+      color: #fff;
+      margin: 0.35rem 0 0.15rem;
+    }
+    .example-source {
+      margin-top: 1.5rem;
+      color: #CBD5E1;
+      font-size: 0.88rem;
+      max-width: 32rem;
+    }
+    .compare-board {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0.9rem;
+    }
+    .compare-card {
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 1.15rem;
+      padding: 1.25rem 1.2rem 1.3rem;
+    }
+    .compare-card.span {
+      grid-column: 1 / -1;
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(245, 158, 11, 0.45);
+    }
+    .compare-card .place {
+      font-size: 0.82rem;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      color: #93C5FD;
+      margin-bottom: 0.35rem;
+    }
+    .compare-card.span .place { color: var(--amber); }
+    .compare-card strong {
+      display: block;
+      font-size: clamp(1.85rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1.05;
+    }
+    .compare-card p { margin-top: 0.3rem; color: #CBD5E1; font-size: 0.95rem; }
+    .example-bubbles { position: absolute; inset: 0; pointer-events: none; }
+    .example-bubbles span { position: absolute; border-radius: 50%; opacity: 0.22; }
+    .example-bubbles .e1 { width: 16rem; height: 16rem; background: var(--cobalt); right: -4rem; top: -5rem; }
+    .example-bubbles .e2 { width: 9rem; height: 9rem; background: var(--violet); right: 18%; bottom: -3rem; }
+    .example-bubbles .e3 { width: 5rem; height: 5rem; background: var(--coral); left: 8%; bottom: 10%; }
+
+    /* App shots */
+    .app-shots { padding: 5.5rem 0 5.75rem; background: var(--paper); }
+    .phones {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.75rem;
+      align-items: end;
+    }
+    .device-wrap { margin: 0; }
+    .device-wrap figcaption {
+      text-align: center;
+      margin-top: 1rem;
+      font-weight: 600;
+      color: var(--ink-soft);
+      font-size: 0.98rem;
+    }
+    .device {
+      background: var(--navy);
+      border-radius: 2.1rem;
+      padding: 0.62rem;
+      box-shadow: var(--shadow-lg);
+    }
+    .device img {
+      width: 100%;
+      height: auto;
+      border-radius: 1.55rem;
+      background: #fff;
+    }
+
+    /* Trust */
+    .trust { padding: 5.5rem 0 5.75rem; background: #fff; }
+    .trust-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.15rem;
+    }
+    .trust-card {
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      padding: 1.5rem 1.35rem 1.55rem;
+      background: var(--paper);
+    }
+    .trust-card h3 {
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+      margin: 0.8rem 0 0.45rem;
+    }
+    .trust-card p { color: var(--muted); }
+    .mark {
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 50%;
+      display: block;
+    }
+
+    /* Issue / CTA */
+    .issue {
+      background: var(--navy);
+      color: #fff;
+      padding: 5.5rem 0 5.75rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+    .issue .wrap { position: relative; z-index: 1; max-width: 46rem; }
+    .motif {
+      display: flex;
+      justify-content: center;
+      gap: 0.45rem;
+      margin-bottom: 1.35rem;
+    }
+    .motif span {
+      width: 0.85rem;
+      height: 0.85rem;
+      border-radius: 50%;
+      display: block;
+    }
+    .issue h2 { color: #fff; max-width: 13.5em; margin-left: auto; margin-right: auto; font-size: clamp(2rem, 4vw, 2.8rem); }
+    .issue .section-lead { color: #E2E8F0; margin-left: auto; margin-right: auto; }
+    .issue .signup { justify-content: center; text-align: left; }
+    .issue .field label { color: #E2E8F0; }
+    .issue .form-note { color: #CBD5E1; margin-left: auto; margin-right: auto; }
+    .issue .form-status { color: #fff; }
+    .issue .form-status[data-tone="ok"] { background: rgba(255,255,255,0.1); color: #fff; }
+    .issue-bubbles { position: absolute; inset: 0; pointer-events: none; }
+    .issue-bubbles span { position: absolute; border-radius: 50%; opacity: 0.28; }
+    .issue-bubbles .i1 { width: 12rem; height: 12rem; background: var(--cobalt); left: -4rem; top: -3rem; }
+    .issue-bubbles .i2 { width: 8rem; height: 8rem; background: var(--violet); right: 8%; top: 12%; }
+    .issue-bubbles .i3 { width: 5.5rem; height: 5.5rem; background: var(--amber); right: -1.5rem; bottom: 18%; }
+    .issue-bubbles .i4 { width: 3.5rem; height: 3.5rem; background: var(--coral); left: 18%; bottom: -1rem; }
+
+    /* Footer */
+    .site-footer {
+      background: #fff;
+      border-top: 1px solid var(--line);
+      padding: 2.25rem 0 2.5rem;
+    }
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 1.25rem 2rem;
+      align-items: flex-start;
+    }
+    .footer-brand .lockup { margin-bottom: 0.45rem; }
+    .legal { color: var(--muted); font-size: 0.9rem; max-width: 28rem; }
+    .legal p + p { margin-top: 0.4rem; }
+
+    @media (max-width: 980px) {
+      .feature-grid { grid-template-columns: 1fr 1fr; }
+      .hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .hero-visual .device { width: min(100%, 16.5rem); }
+      .example-grid { grid-template-columns: 1fr; gap: 2.25rem; }
+      .trust-grid { grid-template-columns: 1fr; }
+      .phones { gap: 1.1rem; }
+    }
+    @media (max-width: 760px) {
+      .nav-links { display: none; }
+      #mobile-join { display: inline-flex; }
+      .hero { padding: 2.75rem 0 3.25rem; }
+      .features, .example, .app-shots, .trust, .issue { padding: 3.75rem 0 4rem; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .phones {
+        display: flex;
+        overflow-x: auto;
+        scroll-snap-type: x mandatory;
+        gap: 1.1rem;
+        padding-bottom: 0.5rem;
+        margin: 0 -1.5rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+        -webkit-overflow-scrolling: touch;
+      }
+      .device-wrap {
+        flex: 0 0 72%;
+        scroll-snap-align: start;
+      }
+      .signup { flex-direction: column; align-items: stretch; }
+      .field-name, .field-email { flex: 1 1 auto; width: 100%; }
+      .form-actions { flex-direction: column; align-items: stretch; }
+      .form-actions .btn { width: 100%; }
+      .nowrap { white-space: nowrap; }
+    .hero h1 { font-size: clamp(2.6rem, 12vw, 3.4rem); }
+      .lede { font-size: 1.12rem; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="lockup" href="#top" id="top">
+        <svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 248" fill="none" aria-hidden="true" focusable="false">
+          <circle cx="36" cy="30" r="17" fill="#2A61F2"/>
+          <circle cx="60" cy="19" r="15" fill="#265FE2"/>
+          <circle cx="95" cy="26" r="18" fill="#7140CF"/>
+          <circle cx="130" cy="26" r="14" fill="#A248AC"/>
+          <circle cx="23" cy="67" r="15" fill="#306CE8"/>
+          <circle cx="60" cy="57" r="16" fill="#295CD9"/>
+          <circle cx="99" cy="54" r="11" fill="#773DB8"/>
+          <circle cx="142" cy="56" r="15" fill="#DB5049"/>
+          <circle cx="170" cy="56" r="16" fill="#ED654B"/>
+          <circle cx="23" cy="96" r="19" fill="#3B7AE4"/>
+          <circle cx="60" cy="98" r="18" fill="#5D3EC8"/>
+          <circle cx="102" cy="107" r="11" fill="#DD5442"/>
+          <circle cx="138" cy="106" r="16" fill="#E36F4A"/>
+          <circle cx="183" cy="92" r="15" fill="#EC7A55"/>
+          <circle cx="23" cy="140" r="15" fill="#5456D1"/>
+          <circle cx="60" cy="140" r="14" fill="#E4723C"/>
+          <circle cx="98" cy="151" r="16" fill="#E75D39"/>
+          <circle cx="130" cy="144" r="15" fill="#DD7649"/>
+          <circle cx="35" cy="188" r="16" fill="#FA9835"/>
+          <circle cx="66" cy="174" r="15" fill="#ED8B32"/>
+          <circle cx="32" cy="226" r="18" fill="#EF9131"/>
+          <circle cx="60" cy="216" r="19" fill="#E88832"/>
+        </svg>
+        <span class="wordmark">poppattern</span>
+      </a>
+      <nav aria-label="Primary">
+        <ul class="nav-links">
+          <li><a href="#features">What you can do</a></li>
+          <li><a href="#example">An example</a></li>
+          <li><a href="#app">The app</a></li>
+          <li><a href="#methods">Methods</a></li>
+          <li><a class="btn btn-primary btn-header nav-cta" href="#signup">Join the list</a></li>
+        </ul>
+      </nav>
+      <a class="btn btn-primary btn-header" href="#signup" id="mobile-join">Join the list</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-grid">
+        <div>
+          <h1 id="hero-title">People.<br>Data.<br><span class="nowrap">A Bigger Picture.</span></h1>
+          <p class="lede">See where Black families are thriving. Compare 88 cities, and know what your paycheck really buys.</p>
+          <p class="support">poppattern is a data-storytelling project from The Upper Mint, LLC, about opportunity and barriers for Black Americans.</p>
+
+          <!--
+            Signup is a placeholder: there is no backend yet.
+            To start collecting addresses, point this form's action (and method)
+            at your email service endpoint — for example Buttondown, Mailchimp,
+            ConvertKit, or another form backend — and remove the demo submit
+            handler in the script at the bottom of this page.
+          -->
+          <form class="js-signup" id="signup" action="#" method="post">
+            <div class="signup">
+              <div class="field field-name">
+                <label for="first-name">First name (optional)</label>
+                <input id="first-name" name="first_name" type="text" autocomplete="given-name" maxlength="80">
+              </div>
+              <div class="field field-email">
+                <label for="email">Email</label>
+                <input id="email" name="email" type="email" autocomplete="email" required maxlength="120" inputmode="email">
+              </div>
+              <div class="form-actions">
+                <button class="btn btn-primary" type="submit">Join the list</button>
+                <a class="btn btn-secondary" href="%BASE_URL%app/">Try the app</a>
+              </div>
+            </div>
+            <p class="form-note">No spam. We’ll send the first free issue and occasional updates from The Upper Mint, LLC.</p>
+            <p class="form-status" role="status" aria-live="polite"></p>
+          </form>
+        </div>
+
+        <div class="hero-visual">
+          <div class="bubbles" aria-hidden="true">
+            <span class="b1"></span>
+            <span class="b2"></span>
+            <span class="b3"></span>
+            <span class="b4"></span>
+            <span class="b5"></span>
+          </div>
+          <div class="device">
+            <img src="%BASE_URL%app-home.png" width="780" height="1688" alt="The poppattern home screen, with a search for cities and a Newark, New Jersey profile card showing income, homeownership, and rent burden.">
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features" id="features" aria-labelledby="features-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">What you can do</p>
+          <h2 class="section-title" id="features-title">City comparisons, built around one job.</h2>
+          <p class="section-lead">Made for Black working parents and professionals who want a clearer picture of housing, income, and family life before they compare places.</p>
+        </div>
+        <div class="feature-grid">
+          <article class="feature">
+            <div class="dots" aria-hidden="true"><i style="background:var(--cobalt)"></i><i style="background:var(--violet)"></i><i style="background:var(--coral)"></i></div>
+            <h3>City profiles</h3>
+            <p>Open any of 88 U.S. cities with sizable Black communities. See income, housing, and family life — each figure shown with its source and margin of error.</p>
+          </article>
+          <article class="feature">
+            <div class="dots" aria-hidden="true"><i style="background:var(--amber)"></i><i style="background:var(--coral)"></i><i style="background:var(--violet)"></i></div>
+            <h3>Paycheck comparison</h3>
+            <p>Type a yearly amount before taxes and see what that paycheck is worth in two cities, using regional price parities.</p>
+          </article>
+          <article class="feature">
+            <div class="dots" aria-hidden="true"><i style="background:var(--violet)"></i><i style="background:var(--cobalt)"></i><i style="background:var(--amber)"></i></div>
+            <h3>Similar places</h3>
+            <p>Start with a city you know and find others that look like it, so the next comparison is easier to choose.</p>
+          </article>
+          <article class="feature">
+            <div class="dots" aria-hidden="true"><i style="background:var(--coral)"></i><i style="background:var(--amber)"></i><i style="background:var(--cobalt)"></i></div>
+            <h3>Story ranking</h3>
+            <p>Scan a single story score across cities, then open any place to read the numbers behind it.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="example" id="example" aria-labelledby="example-title">
+      <div class="example-bubbles" aria-hidden="true">
+        <span class="e1"></span><span class="e2"></span><span class="e3"></span>
+      </div>
+      <div class="wrap example-grid">
+        <div>
+          <p class="kicker">One example</p>
+          <h2 class="section-title" id="example-title">What $62,000 in Newark really buys.</h2>
+        </div>
+        <div class="example-story">
+          <p>$62,000 in Newark has about</p>
+          <p class="buying">$55,080</p>
+          <p>in buying power — roughly equal to $56,487 in Philadelphia.</p>
+          <div class="compare-board">
+            <div class="compare-card">
+              <p class="place">Newark, NJ</p>
+              <strong>$62,000</strong>
+              <p>Salary, before taxes</p>
+            </div>
+            <div class="compare-card">
+              <p class="place">Philadelphia, PA</p>
+              <strong>$56,487</strong>
+              <p>Roughly equal paycheck</p>
+            </div>
+          </div>
+          <p class="example-source">Sources: Bureau of Economic Analysis, Regional Price Parities, 2024. U.S. Census Bureau, American Community Survey, 2020–2024.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="app-shots" id="app" aria-labelledby="app-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">The app</p>
+          <h2 class="section-title" id="app-title">A clear read on a city — then a fair comparison.</h2>
+          <p class="section-lead">Explore a place, open the full profile, and line two cities up against the same paycheck.</p>
+        </div>
+        <div class="phones">
+          <figure class="device-wrap">
+            <div class="device">
+              <img src="%BASE_URL%app-home.png" width="780" height="1688" alt="poppattern Explore screen showing the dotted-P logo, a city search field, and a Newark, New Jersey snapshot.">
+            </div>
+            <figcaption>Explore 88 cities</figcaption>
+          </figure>
+          <figure class="device-wrap">
+            <div class="device">
+              <img src="%BASE_URL%app-city.png" width="780" height="1688" alt="Newark city profile in poppattern, with a dotted chart of the Black population share and income, housing, family, and education sections.">
+            </div>
+            <figcaption>Read a city profile</figcaption>
+          </figure>
+          <figure class="device-wrap">
+            <div class="device">
+              <img src="%BASE_URL%app-compare.png" width="780" height="1688" alt="Paycheck comparison screen in poppattern, with a $62,000 salary compared between Newark, New Jersey, and Philadelphia, Pennsylvania.">
+            </div>
+            <figcaption>Compare a paycheck</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust" id="methods" aria-labelledby="methods-title">
+      <div class="wrap">
+        <div class="section-head">
+          <p class="kicker">Methods</p>
+          <h2 class="section-title" id="methods-title">Every figure is sourced — and honest about uncertainty.</h2>
+          <p class="section-lead">The story is only as good as the numbers behind it. poppattern shows its work.</p>
+        </div>
+        <div class="trust-grid">
+          <article class="trust-card">
+            <span class="mark" style="background:var(--cobalt)" aria-hidden="true"></span>
+            <h3>Source and margin of error</h3>
+            <p>Every number shows where it comes from and how precise the estimate is, including its margin of error.</p>
+          </article>
+          <article class="trust-card">
+            <span class="mark" style="background:var(--amber)" aria-hidden="true"></span>
+            <h3>Shaky estimates are flagged</h3>
+            <p>If a figure’s relative margin of error is too large, we mark it so you can see when an estimate is shaky.</p>
+          </article>
+          <article class="trust-card">
+            <span class="mark" style="background:var(--violet)" aria-hidden="true"></span>
+            <h3>Public, official data</h3>
+            <p>Figures come from the U.S. Census Bureau and the Bureau of Economic Analysis.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="issue" id="issue" aria-labelledby="issue-title">
+      <div class="issue-bubbles" aria-hidden="true">
+        <span class="i1"></span><span class="i2"></span><span class="i3"></span><span class="i4"></span>
+      </div>
+      <div class="wrap">
+        <div class="motif" aria-hidden="true">
+          <span style="background:var(--cobalt)"></span>
+          <span style="background:var(--violet)"></span>
+          <span style="background:var(--coral)"></span>
+          <span style="background:var(--amber)"></span>
+        </div>
+        <h2 id="issue-title">The first free issue is coming soon.</h2>
+        <p class="section-lead">A short data story you can share, built from the same numbers as the app. Leave your email and we’ll send it when it’s ready.</p>
+
+        <!--
+          Signup is a placeholder: there is no backend yet.
+          Plug this form into the same email service as the hero form
+          (Buttondown, Mailchimp, ConvertKit, or similar) and remove the
+          demo submit handler below when you go live.
+        -->
+        <form class="js-signup" action="#" method="post">
+          <div class="signup">
+            <div class="field field-name">
+              <label for="first-name-issue">First name (optional)</label>
+              <input id="first-name-issue" name="first_name" type="text" autocomplete="given-name" maxlength="80">
+            </div>
+            <div class="field field-email">
+              <label for="email-issue">Email</label>
+              <input id="email-issue" name="email" type="email" autocomplete="email" required maxlength="120" inputmode="email">
+            </div>
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Join the list</button>
+            </div>
+          </div>
+          <p class="form-note">We collect only your email and, if you choose to share it, your first name.</p>
+          <p class="form-status" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <a class="lockup" href="#top">
+          <svg class="logo-mark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 202 248" fill="none" aria-hidden="true" focusable="false">
+            <circle cx="36" cy="30" r="17" fill="#2A61F2"/>
+            <circle cx="60" cy="19" r="15" fill="#265FE2"/>
+            <circle cx="95" cy="26" r="18" fill="#7140CF"/>
+            <circle cx="130" cy="26" r="14" fill="#A248AC"/>
+            <circle cx="23" cy="67" r="15" fill="#306CE8"/>
+            <circle cx="60" cy="57" r="16" fill="#295CD9"/>
+            <circle cx="99" cy="54" r="11" fill="#773DB8"/>
+            <circle cx="142" cy="56" r="15" fill="#DB5049"/>
+            <circle cx="170" cy="56" r="16" fill="#ED654B"/>
+            <circle cx="23" cy="96" r="19" fill="#3B7AE4"/>
+            <circle cx="60" cy="98" r="18" fill="#5D3EC8"/>
+            <circle cx="102" cy="107" r="11" fill="#DD5442"/>
+            <circle cx="138" cy="106" r="16" fill="#E36F4A"/>
+            <circle cx="183" cy="92" r="15" fill="#EC7A55"/>
+            <circle cx="23" cy="140" r="15" fill="#5456D1"/>
+            <circle cx="60" cy="140" r="14" fill="#E4723C"/>
+            <circle cx="98" cy="151" r="16" fill="#E75D39"/>
+            <circle cx="130" cy="144" r="15" fill="#DD7649"/>
+            <circle cx="35" cy="188" r="16" fill="#FA9835"/>
+            <circle cx="66" cy="174" r="15" fill="#ED8B32"/>
+            <circle cx="32" cy="226" r="18" fill="#EF9131"/>
+            <circle cx="60" cy="216" r="19" fill="#E88832"/>
+          </svg>
+          <span class="wordmark">poppattern</span>
+        </a>
+        <p class="fine">People. Data. A Bigger Picture.</p>
+      </div>
+      <div class="legal">
+        <p>© 2026 The Upper Mint, LLC</p>
+        <p>We collect only your email and, if you choose to share it, your first name. We will not sell your information.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var message = "Thanks — you’re on the list. We’ll be in touch when the first issue is ready.";
+      document.querySelectorAll("form.js-signup").forEach(function (form) {
+        form.addEventListener("submit", function (event) {
+          event.preventDefault();
+          if (!form.reportValidity()) return;
+          var status = form.querySelector(".form-status");
+          if (status) {
+            status.textContent = message;
+            status.setAttribute("data-tone", "ok");
+          }
+          form.querySelectorAll("input, button").forEach(function (el) {
+            if (el.type === "submit") {
+              el.disabled = true;
+              el.textContent = "Joined";
+            }
+          });
+        });
+      });
+
+    })();
+  </script>
+</body>
+</html>
