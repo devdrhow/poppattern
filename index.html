@@ -128,7 +128,10 @@
       font-size: 0.95rem;
     }
     .nav-links a:hover { color: var(--cobalt-ink); }
+    .nav-links a.btn-secondary { color: var(--navy); }
+    .nav-links a.btn-secondary:hover { color: var(--navy); background: var(--paper); }
     .nav-cta { margin-left: 0.35rem; }
+    .mobile-actions { display: none; }
     #mobile-join { display: none; }
 
     /* Buttons and forms */
@@ -518,6 +521,9 @@
     }
     @media (max-width: 760px) {
       .nav-links { display: none; }
+      .header-inner { flex-wrap: wrap; row-gap: 0.65rem; padding-top: 0.75rem; padding-bottom: 0.75rem; }
+      .mobile-actions { display: flex; width: 100%; gap: 0.5rem; }
+      .mobile-actions .btn { flex: 1 1 0; }
       #mobile-join { display: inline-flex; }
       .hero { padding: 2.75rem 0 3.25rem; }
       .features, .example, .app-shots, .trust, .issue { padding: 3.75rem 0 4rem; }
@@ -585,10 +591,14 @@
           <li><a href="#example">An example</a></li>
           <li><a href="#app">The app</a></li>
           <li><a href="#methods">Methods</a></li>
+          <li><a class="btn btn-secondary btn-header" href="https://docs.google.com/forms/d/e/1FAIpQLSdexGLGsgXJeVO9HjKLceuVUddCTk77ZQrO2qqa89ecFWnNgg/viewform" target="_blank" rel="noopener noreferrer">Give feedback</a></li>
           <li><a class="btn btn-primary btn-header nav-cta" href="#signup">Join the list</a></li>
         </ul>
       </nav>
-      <a class="btn btn-primary btn-header" href="#signup" id="mobile-join">Join the list</a>
+      <div class="mobile-actions">
+        <a class="btn btn-secondary btn-header" href="https://docs.google.com/forms/d/e/1FAIpQLSdexGLGsgXJeVO9HjKLceuVUddCTk77ZQrO2qqa89ecFWnNgg/viewform" target="_blank" rel="noopener noreferrer">Give feedback</a>
+        <a class="btn btn-primary btn-header" href="#signup" id="mobile-join">Join the list</a>
+      </div>
     </div>
   </header>
 

@@ -128,9 +128,36 @@ img, svg { max-width: 100%; }
 }
 .wordmark:hover { color: var(--cobalt-ink); }
 
-.search {
+.feedback-bar {
   position: sticky;
   top: 0;
+  z-index: 8;
+  display: flex;
+  justify-content: flex-end;
+  align-items: center;
+  height: 3rem;
+  padding: 0 1rem;
+  background: var(--card);
+  border-bottom: 1px solid var(--line);
+}
+.give-feedback {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.25rem;
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--navy);
+  background: #fff;
+  color: var(--navy);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-decoration: none;
+}
+.give-feedback:hover { color: var(--cobalt-ink); border-color: var(--cobalt-ink); }
+.search {
+  position: sticky;
+  top: 3rem;
   z-index: 5;
   background: var(--paper);
   margin: 0 -1rem;

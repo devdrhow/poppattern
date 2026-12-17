@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { Link, Route, Routes, useLocation } from "react-router-dom";
 import { BottomNav } from "./components/BottomNav";
+import { GiveFeedback } from "./components/GiveFeedback";
 import { LogoMark } from "./components/LogoMark";
 import { Splash } from "./components/Splash";
 import { APP_NAME } from "./config";
@@ -23,6 +24,9 @@ export function App() {
         <a className="skip" href="#content">
           Skip to content
         </a>
+        <div className="feedback-bar">
+          <GiveFeedback />
+        </div>
         {location.pathname !== "/" ? (
           <header className="mast">
             <div className="wrap topbar">
