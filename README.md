@@ -33,7 +33,9 @@ npm run preview
 
 ## Publish
 
-GitHub Pages is the host. The workflow file is `.github/workflows/pages.yml`. It runs when someone starts it by hand (`workflow_dispatch`). It installs nothing beyond Node, runs the checks, builds `dist`, and deploys that folder.
+GitHub Pages is the host. The workflow file is `.github/workflows/pages.yml`. It runs on pushes to `main`, and it can also be started by hand (`workflow_dispatch`). It runs the checks, builds `dist`, and deploys that folder.
+
+To publish by hand:
 
 1. Open **Actions**.
 2. Choose **Deploy GitHub Pages**.
