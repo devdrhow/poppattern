@@ -393,8 +393,12 @@ section { scroll-margin-top: 5.5rem; }
   width: 100%;
   height: auto;
   border-radius: 1.5rem;
-  background: #0f172a;
+  background: #ffffff;
 }
+.phone .shot-dark { display: none; }
+[data-theme="dark"] .phone img { background: #0f172a; }
+[data-theme="dark"] .phone .shot-light { display: none; }
+[data-theme="dark"] .phone .shot-dark { display: block; }
 .hero .phone { width: min(100%, 18.25rem); }
 
 .example {
