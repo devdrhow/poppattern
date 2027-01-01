@@ -17,7 +17,7 @@ The published site is [https://devdrhow.github.io/poppattern/](https://devdrhow.
 - ACS 2020–2024 5-year estimates, BEA Regional Price Parities 2024, and the margin-of-error reliability rule
 - Street-level AR on phones, and AR smart glasses later, marked coming soon
 
-The site follows the visitor’s system theme. Light mode is the default when there is no preference. A header toggle can remember a light or dark choice.
+The site follows the visitor’s system theme. Light mode is the default when there is no preference. A header toggle can remember a light or dark choice. App screenshots follow the same theme: light captures in light mode, dark captures in dark mode.
 
 ## Run locally
 

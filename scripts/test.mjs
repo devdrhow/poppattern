@@ -57,15 +57,28 @@ assert(app.includes("refresh"), "Redirect page needs a meta refresh");
 assert(missing.includes("/poppattern/app"), "404 page should send old app links onward");
 
 for (const file of [
-  "screens/search.png",
-  "screens/story.png",
-  "screens/compare.png",
-  "screens/map.png",
+  "screens/light/search.png",
+  "screens/light/story.png",
+  "screens/light/compare.png",
+  "screens/light/map.png",
+  "screens/dark/search.png",
+  "screens/dark/story.png",
+  "screens/dark/compare.png",
+  "screens/dark/map.png",
   "logo.svg",
   "favicon.svg",
   "fonts/Inter-Regular.woff2",
 ]) {
   assert(existsSync(join(root, file)), "Missing asset " + file);
 }
+
+assert(html.includes("screens/light/search.png") && html.includes("screens/dark/search.png"), "How-it-works screenshots should include light and dark captures");
+assert(css.includes(".shot-light") && css.includes(".shot-dark"), "Theme styles should swap app screenshots");
+assert(html.includes("nearest covered cities"), "How it works should mention nearest covered cities");
+assert(html.includes("three sentences"), "How it works should mention the three-sentence city story");
+assert(html.includes("Here vs. Home"), "How it works should mention Here vs. Home");
+assert(html.includes("city pins separate"), "How it works should mention separable map pins");
+assert(html.includes("save a city or share"), "How it works should mention save and share");
+assert(html.includes("https://github.com/devdrhow/poppattern-app/releases/latest"), "Android link should stay on the latest release page");
 
 console.log("Marketing site checks passed.");
